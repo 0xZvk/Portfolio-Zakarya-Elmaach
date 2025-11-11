@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'empreinte du chef</title>
+<link rel="stylesheet" href="styles.css">
+ 
+</head>
+<body>
+<input type="checkbox" id="theme-toggle" class="theme-toggle-input" aria-label="Basculer le theme">
+<div class="site">
+<header class="haut_page">    <label class="theme-toggle" for="theme-toggle" aria-label="Basculer le theme"></label>
+    <img src="logo.png" alt="Logo du restaurant">
+    <h1>L'empreinte du chef</h1>
+    <p>La passion et le goût dans chaque plat</p>
+    <nav class="barreNav">
+        <a class="active" href="Restaurant.html#accueil">Accueil</a>
+        <a href="Restaurant.html#cuisine">Cuisine</a>
+        <a href="menu.html">Menu</a>
+        <a href="#specialites">Spécialités</a>
+        <a href="Restaurant.html#horaires">Horaires</a>
+        <a href="#reservation">Réservation</a>
+        <a href="contact.html">Contact</a>
+        
+    </nav>
+    <div class="banniere" id="accueil">
+        <img src="assiete.png" alt="Assiette signature du chef">
+    </div>
+    
+</header>
+
+<main>
+    <section class="sectionCuisine" id="cuisine">
+        <h2 class="titreSection">Notre cuisine</h2>
+        <img class="general" src="assiete.png" alt="Plat gastronomique">
+        <p>Des recettes préparées avec des produits frais et locaux, un savoir-faire unique pour une expérience savoureuse et simple.</p>
+    </section>
+
+    <section class="sectionCuisine" id="carte">
+        <h2 class="titreSection">Notre carte</h2>
+        <div class="carte_listes">
+            <div class="bloc-menu">
+                <h3>Entrées</h3>
+                <ul>
+                    <li>Velouté de saison</li>
+                    <li>Œuf parfait, crème de champignon</li>
+                    <li>Tartine croquante aux légumes</li>
+                </ul>
+            </div>
+            <div class="bloc-menu">
+                <h3>Plats</h3>
+                <ul>
+                    <li>Suprême de volaille rôti</li>
+                    <li>Cabillaud, beurre citronné</li>
+                    <li>Burger du chef</li>
+                </ul>
+            </div>
+            <div class="bloc-menu">
+                <h3>Desserts</h3>
+                <ul>
+                    <li>Tarte fine aux pommes</li>
+                    <li>Mousse au chocolat</li>
+                    <li>Moelleux à la noisette</li>
+                </ul>
+            </div>
+        </div>
+        <div class="bloc_menu">
+            <img src="menu.png" alt="Extrait de la carte" style="max-width:900px;width:95%">
+            <p>Découvrez une sélection de plats variés qui mêle tradition et modernité.</p>
+        </div>
+    </section>
+
+    <section class="zone_specialite" id="specialites">
+        <h2 class="titreSection">Les plats du chef</h2>
+        <div class="grille_plats">
+            <figure>
+                <img src="burger.png" alt="Burger spécial du chef">
+                <figcaption>Burger du chef</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="sectionCuisine" id="horaires">
+        <h2 class="titreSection">Horaires</h2>
+        <table class="horaires_table">
+            <thead>
+                <tr>
+                    <th>Jour</th>
+                    <th>Midi</th>
+                    <th>Soir</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Lundi</td><td>Fermé</td><td>Fermé</td></tr>
+                <tr><td>Mardi</td><td>12h - 14h</td><td>19h - 22h</td></tr>
+                <tr><td>Mercredi</td><td>12h - 14h</td><td>19h - 22h</td></tr>
+                <tr><td>Jeudi</td><td>12h - 14h</td><td>19h - 22h</td></tr>
+                <tr><td>Vendredi</td><td>12h - 14h</td><td>19h - 23h</td></tr>
+                <tr><td>Samedi</td><td>12h - 15h</td><td>19h - 23h</td></tr>
+                <tr><td>Dimanche</td><td>12h - 15h</td><td>19h - 22h</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="sectionCuisine" id="reservation">
+        <h2 class="titreSection">Réservation</h2>
+        <form class="form_resa" action="#" method="post">
+            <label for="nom">Nom et prénom</label>
+            <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="email@exemple.com">
+
+            <label for="personnes">Nombre de personnes</label>
+            <select id="personnes" name="personnes">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5+</option>
+            </select>
+
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="heure">Heure</label>
+            <input type="time" id="heure" name="heure">
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Allergies, demandes..."></textarea>
+
+            <button class="boutonEnvoyer" type="submit">Envoyer</button>
+        </form>
+    </section>
+
+    <section class="contact_bloc" id="contact">
+        <div class="adresse">
+            <h3>Nous trouver</h3>
+            <p>12 rue des Gourmets<br>75000 Paris</p>
+            <p>Tél : 01 23 45 67 89</p>
+            <p>contact@empreinteduchef.fr</p>
+        </div>
+        <div class="carteMap" title="Carte">
+<div class="mapouter"><div class="gmap_canvas"><iframe class="gmap_iframe" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?width=600&amp;height=400&amp;hl=en&amp;q=Paris&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe><a href="https://embed-googlemap.com">embed google map</a></div><style>.mapouter{position:relative;text-align:right;width:600px;height:400px;}.gmap_canvas {overflow:hidden;background:none!important;width:600px;height:400px;}.gmap_iframe {width:600px!important;height:400px!important;}</style></div>
+</div>
+    </section>
+</main>
+
+<footer class="piedpage">
+    <p>© L'empreinte du chef</p>
+    </footer>
+
+</div>
+</body>
+</html>

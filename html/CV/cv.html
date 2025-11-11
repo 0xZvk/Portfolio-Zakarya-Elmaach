@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio &mdash; Zakarya Elmaach</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Carte media compacte et centr&eacute;e */
+    .media { margin: 1rem auto 0; max-width: 360px; }
+    .media img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .media figcaption { font-size: 0.9rem; color: #555; margin-top: 0.5rem; text-align: center; }
+    /* Style type card */
+    .card { background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.06); padding: 12px; }
+    .card-body { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    .title { font-weight: 600; color: #222; }
+    .actions a { font-size: .9rem; color: #0a5; text-decoration: none; margin-left: .5rem; }
+    .actions a:hover { text-decoration: underline; }
+
+    /* Animations discrètes */
+    @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    header.en-tete .portrait { animation: fade-up .6s ease-out both; }
+    header.en-tete .introduction { animation: fade-up .6s ease-out .08s both; }
+    .conteneur > section { animation: fade-up .6s ease-out .12s both; }
+
+    /* Effet hover doux sur les cartes */
+    .card { transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.10); }
+
+    /* Image moodboard: zoom léger au survol */
+    .media img { transition: transform .25s ease; }
+    .media a:hover img { transform: scale(1.02); }
+
+    /* Boutons: micro-mouvement */
+    a.bouton { transition: transform .15s ease, background-color .2s ease, color .2s ease; }
+    a.bouton:hover { transform: translateY(-1px); }
+    a.bouton:active { transform: translateY(0); }
+
+    /* Liens de navigation: soulignement animé */
+    .navigation a { position: relative; text-decoration: none; }
+    .navigation a::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+    .navigation a:hover::after { transform: scaleX(1); }
+
+    /* Respect des préférences utilisateurs */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+
+    /* Cartes et animations pour Expériences professionnelles */
+    #competences .etiquettes {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    #competences .etiquettes li {
+      background: transparent; border: 2px solid rgba(0,0,0,.25);
+      border-radius: 10px; padding: 6px 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,.04);
+      transition: transform .2s ease, box-shadow .2s ease;
+      /* petite animation d'entrée */
+      animation: tag-pop .4s ease-out both;
+    }
+    #competences .etiquettes li:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 18px rgba(0,0,0,.10);
+      border-color: rgba(0,0,0,.35);
+    }
+    #competences .etiquettes li:active {
+      transform: translateY(0) scale(.995);
+    }
+    #competences .etiquettes li:focus-visible {
+      outline: 2px solid #0a5; outline-offset: 2px; border-color: #0a5;
+    }
+    @keyframes tag-pop { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    /* léger décalage pour un effet en cascade */
+    #competences .etiquettes li:nth-child(1) { animation-delay: .02s; }
+    #competences .etiquettes li:nth-child(2) { animation-delay: .05s; }
+    #competences .etiquettes li:nth-child(3) { animation-delay: .08s; }
+    #competences .etiquettes li:nth-child(4) { animation-delay: .11s; }
+    #competences .etiquettes li:nth-child(5) { animation-delay: .14s; }
+  </style>
+</head>
+<body>
+  <header class="en-tete">
+    <img class="portrait" src="photo_zak.jpg" alt="Photo de Zakarya Elmaach" />
+    <div class="introduction">
+      <h1>Zakarya Elmaach</h1>
+      <p class="accroche">&Eacute;tudiant en informatique &mdash; objectif : Pentest &amp; IAM</p>
+      <div class="actions">
+        <a class="bouton principal" href="CV_Elmaach_Zakarya_TechnicienSupportInformatique.pdf" target="_blank" rel="noopener" download>T&eacute;l&eacute;charger le CV</a>
+        <a class="bouton" href="#projets">Voir mes projets</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navigation">
+    <a href="#profil">Profil</a>
+    <a href="#projets">Projets</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main class="conteneur">
+    <section id="profil" class="carte">
+      <h2>Profil</h2>
+      <p>Cybers&eacute;curit&eacute; &mdash; Pentest &amp; IAM | Ambition d&rsquo;excellence &middot; Progression quotidienne</p>
+    </section>
+
+    <section id="projets" class="carte">
+      <h2>Projets</h2>
+      <ul class="puces">
+        <li>Cr&eacute;ation d&rsquo;un portfolio</li>
+        <li><a href="moodboard.html" target="_blank" rel="noopener">Cr&eacute;ation d&rsquo;un moodboard</a></li>
+        <li>E-learning TryHackMe</li>
+        <li>CTF / TryHackMe : notes et write-ups s&eacute;lectionn&eacute;s</li>
+      </ul>
+      <figure id="moodboard" class="media card">
+        <a href="moodboard.html" target="_blank" rel="noopener">
+          <img src="MoodBoard.png" alt="Moodboard de Zakarya Elmaach (cybers&eacute;curit&eacute;)" loading="lazy" />
+        </a>
+        <figcaption>
+          <div class="card-body">
+            <span class="title">Moodboard</span>
+            <span class="actions">
+              <a href="moodboard.html" target="_blank" rel="noopener">Voir en grand</a>
+              <span aria-hidden="true">&middot;</span>
+              <a href="MoodBoard.png" download>T&eacute;l&eacute;charger</a>
+            </span>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="competences" class="carte deux-colonnes">
+      <div>
+        <h2>Exp&eacute;riences professionnelles</h2>
+        <ul class="etiquettes">
+          <li>Python</li>
+          <li>JavaScript (en cours d'apprentissage)</li>
+          <li>C (en cours d'apprentissage)</li>
+          <li>Windows / Active Directory</li>
+          <li>Linux (en cours d'apprentissage)</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Langues</h2>
+        <ul class="puces">
+          <li>Fran&ccedil;ais &mdash; courant</li>
+          <li>Anglais &mdash; op&eacute;rationnel</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="carte">
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li><strong>Email</strong> : <a href="mailto:elmaach.zak@gmail.com">elmaach.zak@gmail.com</a></li>
+        <li><strong>T&eacute;l&eacute;phone</strong> : <a href="tel:+33784982432">07 84 98 24 32</a></li>
+        <li><strong>LinkedIn</strong> : <a href="https://www.linkedin.com/in/zakarya-elmaach/" target="_blank" rel="noopener noreferrer">linkedin.com/in/zakarya-elmaach</a></li>
+        <li><strong>GitHub</strong> : <a href="https://github.com/0xZvk" target="_blank" rel="noopener noreferrer">github.com/0xZvk</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pied-de-page">
+    <small>&copy; Zakarya Elmaach</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.flex-container{
+    width: 100%;
+    flex-wrap:nowrap;
+    justify-self: space-between;
+    display: flex;
+
+}
+
+.column{ 
+    flex-direction: column;
+    width: 100%;
+
+}
+
+.child img{ 
+    width: 95%;
+    height: auto;
+    margin-bottom: 2%; 
+}
+
+
+img:hover{ 
+    transform: scale (1.5);
+    transition: 500ms;
+    box-shadow: 50px 50px 50px black;
+}

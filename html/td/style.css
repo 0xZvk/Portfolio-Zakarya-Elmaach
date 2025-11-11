@@ -1,0 +1,14 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+background-color: #408EC6;
+background: linear-gradient(0deg, rgba(64, 142, 198, 1) 0%, rgba(30, 39, 97, 1) 55%, rgba(122, 32, 72, 1) 100%);
+}
+
+.sidebare{
+    background-color: #3e183ed3;
+    
+}
